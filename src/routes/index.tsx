@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Copy, ExternalLink, Lock, Globe, Server, Users, Clock, Activity, Info, AlertTriangle, CheckCircle, XCircle } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { useRouter } from '@tanstack/react-router'
-import { getSummaryFn, type ServerSummary } from '../functions/summary'
+import { getSummaryFn, type ServerSummary, type SummaryResponse } from '../functions/summary'
 
 export const Route = createFileRoute('/')({
   loader: () => getSummaryFn(),
@@ -10,7 +10,9 @@ export const Route = createFileRoute('/')({
 })
 
 function Dashboard() {
-  const data = Route.useLoaderData()
+  // Type restored explicitly: @tanstack/react-router 1.170 (required for Vite 8)
+  // no longer infers loader data here, so useLoaderData() would otherwise be `any`.
+  const data: SummaryResponse = Route.useLoaderData()
   const router = useRouter()
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
