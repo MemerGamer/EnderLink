@@ -15,6 +15,13 @@ function Dashboard() {
   const data: SummaryResponse = Route.useLoaderData()
   const router = useRouter()
   const [copiedId, setCopiedId] = useState<string | null>(null)
+  // Server renders a stable UTC string (updatedAt is an ISO timestamp); the local
+  // time is only substituted after mount so SSR and hydration markup match.
+  const [updatedLabel, setUpdatedLabel] = useState(() => data.updatedAt.slice(11, 19))
+
+  useEffect(() => {
+    setUpdatedLabel(new Date(data.updatedAt).toLocaleTimeString())
+  }, [data.updatedAt])
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -153,7 +160,7 @@ function Dashboard() {
                 <Activity className="w-5 h-5 text-purple-500 animate-pulse" />
               </div>
               <div className="text-2xl font-bold text-slate-900 dark:text-white mb-1">
-                {new Date(data.updatedAt).toLocaleTimeString()}
+                {updatedLabel}
               </div>
               <div className="text-sm font-medium text-slate-600 dark:text-slate-400">Last Updated</div>
             </div>
