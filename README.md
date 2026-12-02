@@ -146,7 +146,7 @@ servers:
 
 ### Prerequisites
 
-- Node.js 24+ or Bun 1.3+
+- Node.js 22.12+ or Bun 1.3+
 - npm or bun
 
 **Note**: The Docker image uses Bun 1.3 for faster builds and runtime performance.
@@ -198,7 +198,7 @@ bun run preview
 ## Technical Details
 
 - **Framework**: TanStack Start (React + Vite + Nitro)
-- **Runtime**: Bun 1.3+ (via Docker) or Node.js 20+
+- **Runtime**: Bun 1.3+ (via Docker) or Node.js 22.12+
 - **Styling**: Tailwind CSS v4 with custom animations
 - **Icons**: Lucide React
 - **Validation**: Zod schema validation for configuration
@@ -208,7 +208,7 @@ bun run preview
 - This is a **public dashboard** with no authentication required
 - Configuration is loaded from a mounted volume at runtime
 - The app automatically reloads configuration when the file changes (mtime-based)
-- Server polling happens server-side using React Server Components; no API calls visible in browser network tab
+- Server status is polled server-side via TanStack Start server functions; the browser never queries the Minecraft servers directly
 - Individual server failures are handled gracefully and don't affect other servers
 - Offline servers are automatically sorted to the end of the server list
 - Server icons are automatically fetched and displayed when available
