@@ -146,7 +146,7 @@ servers:
 
 ### Prerequisites
 
-- Node.js 22.12+ or Bun 1.3+
+- Node.js 22.22+ or Bun 1.3+
 - npm or bun
 
 **Note**: The Docker image uses Bun 1.3 for faster builds and runtime performance.
@@ -198,7 +198,7 @@ bun run preview
 ## Technical Details
 
 - **Framework**: TanStack Start (React + Vite + Nitro)
-- **Runtime**: Bun 1.3+ (via Docker) or Node.js 22.12+
+- **Runtime**: Bun 1.3+ (via Docker) or Node.js 22.22+
 - **Styling**: Tailwind CSS v4 with custom animations
 - **Icons**: Lucide React
 - **Validation**: Zod schema validation for configuration
